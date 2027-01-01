@@ -1,0 +1,23 @@
+# Raw datasets & generated Delta Lake tables
+data/
+lakehouse/
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+spark_env/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local Windows launcher with machine-specific paths
+baslat.bat
+
+# Logs
+*.log

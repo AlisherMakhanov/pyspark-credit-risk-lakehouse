@@ -1,0 +1,50 @@
+:: loading settings :: url = jar:file:/C:/Users/Asus/anaconda3/envs/spark_env/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+=== [1/5] gold/ml_features okunuyor ve veri bolunuyor ===
+Egitim kumesi: 246,233 satir (temerrut=19,880, pos_weight=11.39)
+Test kumesi  : 61,278 satir (temerrut=4,945)
+'Kimse temerrude dusmeyecek' baseline dogrulugu (Accuracy): %91.93
+
+=== [2/5] Modeller egitiliyor (LR, RandomForest, GBT) ===
+
+--- Egitiliyor: LogisticRegression ---
+[LogisticRegression] ROC_AUC=0.7510 | PR_AUC=0.2242 | F1=0.7597 | Precision=0.1620 | Recall=0.6821 | Sure=33.0 sn
+Karmasiklik Matrisi -> TN=38,879 | FP=17,454 | FN=1,572 | TP=3,373
+
+--- Egitiliyor: RandomForestClassifier ---
+[RandomForestClassifier] ROC_AUC=0.7405 | PR_AUC=0.2113 | F1=0.7656 | Precision=0.1615 | Recall=0.6556 | Sure=21.8 sn
+Karmasiklik Matrisi -> TN=39,504 | FP=16,829 | FN=1,703 | TP=3,242
+
+--- Egitiliyor: GBTClassifier ---
+[GBTClassifier] ROC_AUC=0.7570 | PR_AUC=0.2339 | F1=0.7673 | Precision=0.1663 | Recall=0.6779 | Sure=23.4 sn
+Karmasiklik Matrisi -> TN=39,527 | FP=16,806 | FN=1,593 | TP=3,352
+
+>>> SECILEN EN IYI MODEL: GBTClassifier (ROC_AUC=0.7570, PR_AUC=0.2339)
+
+=== [3/5] Model metrikleri ve en iyi model kaydediliyor ===
++----------------------+-------+------+--------+-------------+----------+-----+-----+----+----+--------------+-------+
+|model_name            |roc_auc|pr_auc|f1_score|precision_pos|recall_pos|tn   |fp   |fn  |tp  |train_time_sec|is_best|
++----------------------+-------+------+--------+-------------+----------+-----+-----+----+----+--------------+-------+
+|GBTClassifier         |0.757  |0.2339|0.7673  |0.1663       |0.6779    |39527|16806|1593|3352|23.4          |1      |
+|LogisticRegression    |0.751  |0.2242|0.7597  |0.162        |0.6821    |38879|17454|1572|3373|33.0          |0      |
+|RandomForestClassifier|0.7405 |0.2113|0.7656  |0.1615       |0.6556    |39504|16829|1703|3242|21.8          |0      |
++----------------------+-------+------+--------+-------------+----------+-----+-----+----+----+--------------+-------+
+
+OK: En iyi PipelineModel kaydedildi -> lakehouse/models/best_scoring_model
+
+=== [4/5] Tum basvurular skorlaniyor -> gold/credit_risk_scores ===
+OK: credit_risk_scores -> 307,511 satir kaydedildi.
+
+=== [5/5] Test kumesinde risk segmenti bazli gercek temerrut oranlari ===
++------------+------------+--------+-----------------------+----------------+
+|risk_segment|applications|defaults|actual_default_rate_pct|avg_credit_score|
++------------+------------+--------+-----------------------+----------------+
+|Düşük Risk  |27400       |711     |2.59                   |728.0           |
+|Orta Risk   |24011       |2023    |8.43                   |583.0           |
+|Yüksek Risk |9867        |2211    |22.41                  |437.0           |
++------------+------------+--------+-----------------------+----------------+
+
+
+TAMAM! MLlib skorlama pipeline suresi: 133.7 sn.
+SUCCESS: The process with PID 13740 (child process of PID 5900) has been terminated.
+SUCCESS: The process with PID 5900 (child process of PID 17720) has been terminated.
+SUCCESS: The process with PID 17720 (child process of PID 14388) has been terminated.

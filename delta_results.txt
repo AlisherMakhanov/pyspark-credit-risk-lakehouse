@@ -1,0 +1,26 @@
+:: loading settings :: url = jar:file:/C:/Users/Asus/anaconda3/envs/spark_env/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+=== [1/4] _delta_log klasoru kontrol ediliyor ===
+Klasor: lakehouse/gold/ml_features\_delta_log (3 dosya)
+  - .00000000000000000000.json.crc
+  - 00000000000000000000.json
+  - _commits
+
+=== [2/4] Spark + Delta oturumu baslatiliyor ===
+OPTIMIZE oncesi -> dosya sayisi: 8 | boyut: 22.74 MB
+
+=== [3/4] OPTIMIZE (kucuk dosya birlestirme) calistiriliyor ===
+OPTIMIZE sonrasi -> dosya sayisi: 1 | boyut: 21.63 MB
+
+=== [4/4] Surum gecmisi (History) ve Time Travel testi ===
++-------+-----------------------+---------+
+|version|timestamp              |operation|
++-------+-----------------------+---------+
+|1      |2027-01-01 18:03:13.787|OPTIMIZE |
+|0      |2026-12-23 00:13:32.083|WRITE    |
++-------+-----------------------+---------+
+
+Time Travel -> Surum 0 satir: 307,511 | Guncel satir: 307,511
+Dogrulama   -> BASARILI (esit)
+
+TAMAM! Sure: 26.3 sn.
+

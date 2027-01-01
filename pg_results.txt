@@ -1,0 +1,39 @@
+:: loading settings :: url = jar:file:/C:/Users/Asus/anaconda3/envs/spark_env/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+=== [1/4] PostgreSQL baglantisi kontrol ediliyor ===
+OK: kredi_risk_db baglantisi basarili ve eski tablolar temizlendi.
+
+=== [2/4] Spark oturumu (Delta + PostgreSQL JDBC) baslatiliyor ===
+
+=== [3/4] Gold tablolari PostgreSQL veritabanina yaziliyor ===
+OK: public.dim_client yuklendi | Sure: 15.6 sn
+OK: public.dim_bureau_summary yuklendi | Sure: 11.3 sn
+OK: public.dim_payment_history yuklendi | Sure: 9.2 sn
+OK: public.fact_credit_application yuklendi | Sure: 7.7 sn
+OK: public.credit_risk_scores yuklendi | Sure: 12.6 sn
+OK: public.model_metrics yuklendi | Sure: 1.6 sn
+
+=== [4/4] PK, FK ve indeksler olusturuluyor ===
+OK: Tum Primary Key, Foreign Key ve indeksler eklendi.
+
+=== Satir Sayisi Kontrolu (PostgreSQL) ===
+  dim_client                :    307,511
+  dim_bureau_summary        :    307,511
+  dim_payment_history       :    307,511
+  fact_credit_application   :    307,511
+  credit_risk_scores        :    307,511
+  model_metrics             :          3
+
+=== Model Metrikleri (PostgreSQL) ===
+  GBTClassifier            | ROC=0.7570 | PR=0.2339 | F1=0.7673 | best=1
+  LogisticRegression       | ROC=0.7510 | PR=0.2242 | F1=0.7597 | best=0
+  RandomForestClassifier   | ROC=0.7405 | PR=0.2113 | F1=0.7656 | best=0
+
+=== Risk Segmenti ve UTF-8 Kontrolu (Test Kumesi) ===
+  Düşük Risk     | Basvuru=27,400 | Temerrut=  711 | Oran=%2.59 | Ort Skor=728
+  Orta Risk      | Basvuru=24,011 | Temerrut=2,023 | Oran=%8.43 | Ort Skor=583
+  Yüksek Risk    | Basvuru= 9,867 | Temerrut=2,211 | Oran=%22.41 | Ort Skor=437
+
+TAMAM! Tum tablolar PostgreSQL'e yuklendi (66.6 sn).
+SUCCESS: The process with PID 30992 (child process of PID 30760) has been terminated.
+SUCCESS: The process with PID 30760 (child process of PID 31676) has been terminated.
+SUCCESS: The process with PID 31676 (child process of PID 13704) has been terminated.
